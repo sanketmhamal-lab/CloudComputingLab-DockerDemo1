@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:5000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=testdb
+      - DB_USER=root
+      - DB_PASSWORD=password
+    networks:
+      - mysqlnet-1
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: testdb
+    networks:
+      - mysqlnet-1
+    
+networks:
+  mysqlnet-1:
